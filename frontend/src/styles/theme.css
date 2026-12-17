@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root,
+[data-theme="light"] {
+  --cf-font: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --cf-color-scheme: light;
+  --cf-app-bg: #e8eef3;
+  --cf-chat-bg: #f0f4f8;
+  --cf-surface: #ffffff;
+  --cf-surface-muted: #e8eef4;
+  --cf-sidebar: #1a222d;
+  --cf-sidebar-hover: #2a3646;
+  --cf-accent: #0d9488;
+  --cf-accent-hover: #0f766e;
+  --cf-accent-soft: #ccfbf1;
+  --cf-accent-muted: #e6f7f4;
+  --cf-bubble-own: #ccfbf1;
+  --cf-on-accent: #ffffff;
+  --cf-text: #1a2332;
+  --cf-text-secondary: #334155;
+  --cf-text-muted: #64748b;
+  --cf-text-subtle: #94a3b8;
+  --cf-border: #dbe3ec;
+  --cf-border-strong: #c5d0dc;
+  --cf-hover: #e8eef4;
+  --cf-online: #14b8a6;
+  --cf-error-bg: #fff1f2;
+  --cf-error-text: #be123c;
+  --cf-reaction-mine-bg: #ccfbf1;
+  --cf-reaction-mine-border: #14b8a6;
+  --cf-avatar-blue-bg: #dbeafe;
+  --cf-avatar-blue-fg: #1d4ed8;
+  --cf-avatar-purple-bg: #ede9fe;
+  --cf-avatar-purple-fg: #6d28d9;
+  --cf-avatar-pink-bg: #fce7f3;
+  --cf-avatar-pink-fg: #be185d;
+  --cf-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+  --cf-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --cf-scrollbar: rgba(15, 23, 42, 0.28);
+  --cf-scrollbar-hover: rgba(13, 148, 136, 0.55);
+  --cf-empty-glow: radial-gradient(circle at 50% 40%, rgba(13, 148, 136, 0.18), transparent 62%);
+}
+
+[data-theme="dark"] {
+  --cf-color-scheme: dark;
+  --cf-app-bg: #0b1016;
+  --cf-chat-bg: #111821;
+  --cf-surface: #1a222d;
+  --cf-surface-muted: #243041;
+  --cf-sidebar: #0c1118;
+  --cf-sidebar-hover: #243041;
+  --cf-accent: #2dd4bf;
+  --cf-accent-hover: #5eead4;
+  --cf-accent-soft: #134e4a;
+  --cf-accent-muted: #163a3a;
+  --cf-bubble-own: #134e4a;
+  --cf-on-accent: #042f2e;
+  --cf-text: #e8eef4;
+  --cf-text-secondary: #cbd5e1;
+  --cf-text-muted: #94a3b8;
+  --cf-text-subtle: #64748b;
+  --cf-border: #2a3646;
+  --cf-border-strong: #3a4758;
+  --cf-hover: #243041;
+  --cf-online: #2dd4bf;
+  --cf-error-bg: #3f1d24;
+  --cf-error-text: #fda4af;
+  --cf-reaction-mine-bg: #134e4a;
+  --cf-reaction-mine-border: #2dd4bf;
+  --cf-avatar-blue-bg: #1e3a5f;
+  --cf-avatar-blue-fg: #93c5fd;
+  --cf-avatar-purple-bg: #2e1f4d;
+  --cf-avatar-purple-fg: #c4b5fd;
+  --cf-avatar-pink-bg: #4a1d33;
+  --cf-avatar-pink-fg: #f9a8d4;
+  --cf-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+  --cf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --cf-scrollbar: rgba(148, 163, 184, 0.35);
+  --cf-scrollbar-hover: rgba(45, 212, 191, 0.55);
+  --cf-empty-glow: radial-gradient(circle at 50% 40%, rgba(45, 212, 191, 0.16), transparent 62%);
+}
+
+.chatflow-layout *,
+.emoji-picker-container *,
+.auth-page * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cf-scrollbar) transparent;
+}
+
+.chatflow-layout *::-webkit-scrollbar,
+.emoji-picker-container *::-webkit-scrollbar,
+.auth-page *::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.chatflow-layout *::-webkit-scrollbar-track,
+.emoji-picker-container *::-webkit-scrollbar-track,
+.auth-page *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chatflow-layout *::-webkit-scrollbar-thumb,
+.emoji-picker-container *::-webkit-scrollbar-thumb,
+.auth-page *::-webkit-scrollbar-thumb {
+  background: var(--cf-scrollbar);
+  border-radius: 999px;
+}
+
+.chatflow-layout *::-webkit-scrollbar-thumb:hover,
+.emoji-picker-container *::-webkit-scrollbar-thumb:hover,
+.auth-page *::-webkit-scrollbar-thumb:hover {
+  background: var(--cf-scrollbar-hover);
+}
