@@ -183,12 +183,24 @@ export const removeMessage = async ({ messageId, senderId }) => {
 
     await updateRecord({ storeName: "messages", id: messageId, updatedData });
 
+    // Replies keep a snapshot of the original text; scrub it so deleted content never resurfaces in a quote
+    const conversationMessages = await getConversationMessages({ conversationId: message.conversationId });
+    await Promise.all(
+        conversationMessages
+            .filter((item) => item.replyTo?.messageId === messageId)
+            .map((item) => updateRecord({
+                storeName: "messages",
+                id: item.id,
+                updatedData: { replyTo: { ...item.replyTo, content: "", isDeleted: true } },
+            }))
+    );
+
     const conversation = await getRecord({ storeName: "conversations", id: message.conversationId });
 
     const isLastMessage = conversation?.lastMessage?.messageId === messageId;
 
     if (isLastMessage) {
-        const remainingMessages = await getConversationMessages({ conversationId: message.conversationId });
+        const remainingMessages = conversationMessages.map((item) => item.id === messageId ? { ...item, ...updatedData } : item);
         const latestMessage = remainingMessages.filter((item) => !item.isDeleted).at(-1);
 
         await updateRecord({

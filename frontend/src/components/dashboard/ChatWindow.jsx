@@ -384,7 +384,7 @@ const ChatWindow = ({ conversation, currentUser, onMessageSent, onBack, theme = 
                         const isEditing = editingId === message.id;
                         const reply = message.replyTo;
                         const original = reply ? messagesById.get(reply.messageId) : null;
-                        const originalDeleted = Boolean(original?.isDeleted);
+                        const originalDeleted = Boolean(original?.isDeleted ?? reply?.isDeleted);
                         const quoteText = originalDeleted ? "This message was deleted" : original?.content ?? reply?.content;
                         const jumpToReply = () => handleJumpToMessage({ messageId: reply.messageId });
 
