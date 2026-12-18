@@ -137,7 +137,7 @@ const Dashboard = ({ user, onLogout }) => {
                 <>
                     <ConversationList conversations={conversations} users={users} selectedId={selectedId} onSelect={selectConversation} onStartChat={handleStartChat} />
                     {selectedConversation ? (
-                        <ChatWindow conversation={selectedConversation} currentUser={user} onMessageSent={handleMessageSent} onBack={() => selectConversation(null)} theme={theme} />
+                        <ChatWindow key={selectedConversation?.id} conversation={selectedConversation} currentUser={user} onMessageSent={handleMessageSent} onBack={() => selectConversation(null)} theme={theme} />
                     ) : (
                         <main className="chat-panel">
                             <div className="chat-empty-content">

@@ -2,7 +2,7 @@ import { addRecord, getRecord, getRecordsByIndex, updateRecord } from "../databa
 import { dbPromise } from "../database/db";
 
 // Get all messages of a conversation
-export const getConversationMessages = async ({ conversationId, limit = 30, before = null }) => {
+export const getConversationMessages = async ({ conversationId }) => {
     const messages = await getRecordsByIndex({ storeName: "messages", indexName: "conversationId", value: conversationId });
     return messages.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
 };

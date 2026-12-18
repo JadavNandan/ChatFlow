@@ -15,7 +15,7 @@ const ChatWindow = ({ conversation, currentUser, onMessageSent, onBack, theme = 
     const [content, setContent] = useState("");
     const [editingId, setEditingId] = useState(null);
     const [editContent, setEditContent] = useState("");
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(Boolean(conversation?.id));
     const [sending, setSending] = useState(false);
     const [pendingDelete, setPendingDelete] = useState(null);
     const [deleting, setDeleting] = useState(false);
@@ -36,8 +36,8 @@ const ChatWindow = ({ conversation, currentUser, onMessageSent, onBack, theme = 
     const scrollRestoreRef = useRef(null);
     const stickToBottomRef = useRef(true);
     const initialScrollDoneRef = useRef(false);
+    // ChatWindow is keyed by conversation id in Dashboard, so this is stable for the instance's lifetime
     const activeConversationIdRef = useRef(conversation?.id);
-    activeConversationIdRef.current = conversation?.id;
 
     const otherUser = conversation?.otherUser;
 
@@ -62,14 +62,9 @@ const ChatWindow = ({ conversation, currentUser, onMessageSent, onBack, theme = 
         if (!conversation?.id) return;
 
         let active = true;
-        setMessages([]);
-        setHasMore(false);
-        stickToBottomRef.current = true;
-        initialScrollDoneRef.current = false;
 
         const loadMessages = async () => {
             try {
-                setLoading(true);
                 const page = await getConversationMessagesPage({ conversationId: conversation.id, limit: PAGE_SIZE });
                 if (active) {
                     setMessages(page.messages);
@@ -124,13 +119,6 @@ const ChatWindow = ({ conversation, currentUser, onMessageSent, onBack, theme = 
     );
 
     useEffect(() => () => clearTimeout(highlightTimerRef.current), []);
-
-    useEffect(() => {
-        const container = messagesAreaRef.current;
-        if (!loading && hasMore && container && container.scrollHeight <= container.clientHeight) {
-            loadOlderMessages();
-        }
-    }, [loading, hasMore, messages.length]);
 
     const handleSend = async (event) => {
         event.preventDefault();
@@ -355,6 +343,15 @@ const ChatWindow = ({ conversation, currentUser, onMessageSent, onBack, theme = 
             setLoadingOlder(false);
         }
     };
+
+    useEffect(() => {
+        const container = messagesAreaRef.current;
+        if (!loading && hasMore && container && container.scrollHeight <= container.clientHeight) {
+            loadOlderMessages();
+        }
+    // Fill the viewport when the first page is shorter than the container
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [loading, hasMore, messages.length]);
 
     if (!conversation) {
         return <main className="chat-panel"><div className="chat-empty-content"><h2>Select a conversation</h2><p>Choose a conversation or start a new chat.</p></div></main>;
