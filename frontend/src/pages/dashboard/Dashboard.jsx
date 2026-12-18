@@ -16,16 +16,17 @@ const getInitialTheme = () => {
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 };
 
+// sessionStorage: the open chat survives a refresh but is forgotten when the tab is closed
 const readStoredSelectedId = (userId) => {
     if (typeof window === "undefined" || !userId) return null;
-    return window.localStorage.getItem(selectedConversationKey(userId));
+    return window.sessionStorage.getItem(selectedConversationKey(userId));
 };
 
 const writeStoredSelectedId = (userId, conversationId) => {
     if (typeof window === "undefined" || !userId) return;
     const key = selectedConversationKey(userId);
-    if (conversationId) window.localStorage.setItem(key, conversationId);
-    else window.localStorage.removeItem(key);
+    if (conversationId) window.sessionStorage.setItem(key, conversationId);
+    else window.sessionStorage.removeItem(key);
 };
 
 const Dashboard = ({ user, onLogout }) => {
